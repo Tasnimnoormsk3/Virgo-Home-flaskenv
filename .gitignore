@@ -1,0 +1,17 @@
+# Python virtual environment
+Include/
+Lib/
+Scripts/
+pyvenv.cfg
+
+# Cache files
+__pycache__/
+*.pyc
+CACHEDIR.TAG
+
+# Mac system files
+.DS_Store
+__MACOSX/
+
+# VS Code
+.vscode/

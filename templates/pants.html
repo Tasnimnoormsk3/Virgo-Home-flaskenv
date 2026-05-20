@@ -1,0 +1,75 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pants</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            VIRGO
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Tops</a>
+            <a href="/pants">Pants</a>
+            <a href="#">Dresses</a>
+            <a href="#">Outerwear</a>
+            <a href="#">Accessories</a>
+        </div>
+
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-user"></i>
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+
+    </div>
+
+    <section class="category-page">
+
+        <h1>Pants</h1>
+
+        <p class="category-text">
+            From laid-back classics to bold retro cuts, our vintage pants bring comfort,
+            confidence, and character to every step. Explore timeless styles that shape your
+            look and tell your story.
+        </p>
+
+        <div class="category-grid">
+
+            {% for item in pants %}
+            <div class="category-card">
+
+                <img src="{{ item.image }}">
+
+                <h4>{{ item.name }}</h4>
+
+                <p class="color">{{ item.color }}</p>
+
+                <p>nzd {{ item.price }}</p>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>About us | Contact us | Privacy Policy | Terms of use</p>
+        <p>© All rights reserved, 2025.</p>
+    </footer>
+
+</body>
+</html>

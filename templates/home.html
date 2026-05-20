@@ -1,0 +1,201 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Virgo</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            VIRGO
+        </div>
+
+        <div class="nav-links">
+            <a href="#">Tops</a>
+            <a href="#">Pants</a>
+            <a href="#">Dresses</a>
+            <a href="#">Outerwear</a>
+            <a href="#">Accessories</a>
+        </div>
+
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-user"></i>
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+
+    </div>
+
+
+
+    <div class="hero">
+
+        <h3>
+            "Celebrate timeless style with handpicked vintage pieces for the modern you"
+        </h3>
+
+    </div>
+
+
+
+    <h2 class="section-title">Tops</h2>
+
+    <div class="products">
+
+        {% for item in tops %}
+        <div class="card">
+
+            <img src="{{ item.image }}">
+
+            <h4>{{ item.name }}</h4>
+
+            <p class="color">multicolor</p>
+
+            <p>{{ item.price }}</p>
+
+            <button>Add to cart</button>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <button class="view-btn">VIEW ALL</button>
+
+
+
+    <h2 class="section-title">Pants</h2>
+
+    <div class="products">
+
+        {% for item in pants %}
+        <div class="card">
+
+            <img src="{{ item.image }}">
+
+            <h4>{{ item.name }}</h4>
+
+            <p class="color">multicolor</p>
+
+            <p>{{ item.price }}</p>
+
+            <button>Add to cart</button>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <a href="/pants">
+    <button class="view-btn">VIEW ALL</button>
+</a>
+
+
+
+    <h2 class="section-title">Dresses</h2>
+
+    <div class="products">
+
+        {% for item in dresses %}
+        <div class="card">
+
+            <img src="{{ item.image }}">
+
+            <h4>{{ item.name }}</h4>
+
+            <p class="color">multicolor</p>
+
+            <p>{{ item.price }}</p>
+
+            <button>Add to cart</button>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <button class="view-btn">VIEW ALL</button>
+
+
+
+    <h2 class="section-title">Outerwear</h2>
+
+    <div class="products">
+
+        {% for item in outerwear %}
+        <div class="card">
+
+            <img src="{{ item.image }}">
+
+            <h4>{{ item.name }}</h4>
+
+            <p class="color">multicolor</p>
+
+            <p>{{ item.price }}</p>
+
+            <button>Add to cart</button>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <button class="view-btn">VIEW ALL</button>
+
+
+
+    <h2 class="section-title">Accessories</h2>
+
+    <div class="products">
+
+        {% for item in accessories %}
+        <div class="card">
+
+            <img src="{{ item.image }}">
+
+            <h4>{{ item.name }}</h4>
+
+            <p class="color">multicolor</p>
+
+            <p>{{ item.price }}</p>
+
+            <button>Add to cart</button>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <button class="view-btn">VIEW ALL</button>
+
+
+
+    <footer>
+
+        <p>
+            Contact us | Terms & Conditions | Privacy Policy
+        </p>
+
+        <p>
+            © All rights reserved 2026
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
