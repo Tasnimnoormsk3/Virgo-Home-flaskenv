@@ -2,10 +2,12 @@
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Pants</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -16,15 +18,15 @@
     <div class="navbar">
 
         <div class="logo">
-            VIRGO
+            <a href="/">VIRGO</a>
         </div>
 
         <div class="nav-links">
-            <a href="/">Tops</a>
+            <a href="#">Tops</a>
             <a href="/pants">Pants</a>
             <a href="#">Dresses</a>
-            <a href="#">Outerwear</a>
-            <a href="#">Accessories</a>
+            <a href="/outerwear">Outerwear</a>
+            <a href="/accessories">Accessories</a>
         </div>
 
         <div class="nav-icons">
@@ -46,18 +48,22 @@
             look and tell your story.
         </p>
 
-        <div class="category-grid">
+        <div class="products">
 
             {% for item in pants %}
-            <div class="category-card">
+            <div class="card">
 
                 <img src="{{ item.image }}">
 
-                <h4>{{ item.name }}</h4>
+                <div class="card-content">
+                    <div class="product-info">
+                        <h4>{{ item.name }}</h4>
+                        <p class="color">{{ item.color }}</p>
+                        <p class="price">{{ item.price }}</p>
+                    </div>
 
-                <p class="color">{{ item.color }}</p>
-
-                <p>nzd {{ item.price }}</p>
+                    <button>Add to cart</button>
+                </div>
 
             </div>
             {% endfor %}
@@ -68,8 +74,9 @@
 
     <footer>
         <p>About us | Contact us | Privacy Policy | Terms of use</p>
-        <p>© All rights reserved, 2025.</p>
+        <p>© All rights reserved, 2026.</p>
     </footer>
 
 </body>
+
 </html>

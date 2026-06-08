@@ -1,0 +1,96 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Outerwear</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            <a href="/">VIRGO</a>
+        </div>
+
+        <div class="nav-links">
+            <a href="#">Tops</a>
+            <a href="/pants">Pants</a>
+            <a href="#">Dresses</a>
+            <a href="/outerwear">Outerwear</a>
+            <a href="/accessories">Accessories</a>
+        </div>
+
+        <div class="nav-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-user"></i>
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+
+    </div>
+
+    <section class="category-page">
+
+        <h1>Outerwear</h1>
+
+        <p class="category-text">
+            Layer your look with timeless finds. From tailored vintage coats
+            to statement jackets, find warmth, edge, and character in every piece.
+        </p>
+
+        <div class="products">
+
+            {% for item in outerwear %}
+            <div class="card">
+
+                <img src="{{ item.image }}">
+
+                <div class="card-content">
+
+                    <div class="product-info">
+
+                        <h4>{{ item.name }}</h4>
+
+                        <p class="color">multicolor</p>
+
+                        <p class="price">{{ item.price }}</p>
+
+                    </div>
+
+                    <button>Add to cart</button>
+
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <p>
+            About us | Contact us | Privacy Policy | Terms of use
+        </p>
+
+        <p>
+            © All rights reserved, 2026
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

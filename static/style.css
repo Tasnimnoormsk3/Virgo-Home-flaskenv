@@ -26,6 +26,11 @@ body {
     margin-right: 90px;
 }
 
+.logo a {
+    color: white;
+    text-decoration: none;
+}
+
 .nav-links a {
     color: white;
     text-decoration: none;
@@ -67,11 +72,20 @@ body {
     font-family: Georgia, serif;
 }
 
+/* Homepage product row */
 .products {
     display: flex;
     justify-content: center;
     gap: 10px;
     flex-wrap: nowrap;
+}
+
+/* Category pages: Pants, Outerwear, Accessories */
+.category-page .products {
+    display: grid;
+    grid-template-columns: repeat(4, 220px);
+    justify-content: center;
+    gap: 45px 28px;
 }
 
 .card {
@@ -80,6 +94,8 @@ body {
     border-radius: 8px;
     overflow: hidden;
     padding-bottom: 12px;
+    display: flex;
+    flex-direction: column;
 }
 
 .card img {
@@ -88,30 +104,37 @@ body {
     object-fit: cover;
 }
 
-.card h4 {
-    margin: 10px 12px 4px 12px;
+.card-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 10px 12px;
+}
+
+.product-info h4 {
+    margin: 0 0 4px 0;
     font-size: 12px;
 }
 
-.card .color {
-    margin: 0 12px 8px 12px;
+.product-info .color {
+    margin: 0 0 4px 0;
     color: #777;
     font-size: 11px;
 }
 
-.card p {
-    margin: 0 12px 10px 12px;
+.product-info .price {
+    margin: 0;
     font-size: 11px;
 }
 
 .card button {
-    margin-left: 12px;
     background-color: #004225;
     color: white;
     border: none;
-    padding: 6px 12px;
+    padding: 6px 10px;
     border-radius: 4px;
     font-size: 10px;
+    cursor: pointer;
 }
 
 .view-btn {
@@ -150,35 +173,4 @@ footer {
     width: 520px;
     margin: 20px auto 55px auto;
     font-size: 14px;
-}
-
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 55px 35px;
-}
-
-.category-card {
-    text-align: left;
-}
-
-.category-card img {
-    width: 100%;
-    height: 295px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-.category-card h4 {
-    margin: 16px 0 4px 0;
-    font-size: 14px;
-}
-
-.category-card p {
-    margin: 4px 0;
-    font-size: 13px;
-}
-
-.category-card .color {
-    color: #777;
 }

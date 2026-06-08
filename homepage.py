@@ -2,6 +2,8 @@
 
 from flask import Flask, render_template
 from pants import pants
+from outerwear import outerwear
+from accessories import accessories
 
 app = Flask(__name__)
 
@@ -19,20 +21,6 @@ dresses = [
     {"name": "Ivory dress", "price": "$75.00", "image": "/static/images/dress4.jpg"}
 ]
 
-outerwear = [
-    {"name": "Pea coat", "price": "$90.00", "image": "/static/images/outerwear1.jpg"},
-    {"name": "Chesterfield", "price": "$95.00", "image": "/static/images/outerwear2.jpg"},
-    {"name": "Ulster coat", "price": "$85.00", "image": "/static/images/outerwear3.jpg"},
-    {"name": "Medieval retro", "price": "$100.00", "image": "/static/images/outerwear4.jpg"}
-]
-
-accessories = [
-    {"name": "Corset belt", "price": "$20.00", "image": "/static/images/accessories1.jpg"},
-    {"name": "Hellorso shawl", "price": "$15.00", "image": "/static/images/accessories2.jpg"},
-    {"name": "Victorian poke hat", "price": "$10.00", "image": "/static/images/accessories3.jpg"},
-    {"name": "Somatchi socks", "price": "$30.00", "image": "/static/images/accessories4.jpg"}
-]
-
 
 @app.route('/')
 def home():
@@ -41,8 +29,8 @@ def home():
         tops=tops,
         pants=pants[:4],
         dresses=dresses,
-        outerwear=outerwear,
-        accessories=accessories
+        outerwear=outerwear[:4],
+        accessories=accessories[:4]
     )
 
 
@@ -51,6 +39,22 @@ def pants_page():
     return render_template(
         "pants.html",
         pants=pants
+    )
+
+
+@app.route('/outerwear')
+def outerwear_page():
+    return render_template(
+        "outerwear.html",
+        outerwear=outerwear
+    )
+
+
+@app.route('/accessories')
+def accessories_page():
+    return render_template(
+        "accessories.html",
+        accessories=accessories
     )
 
 

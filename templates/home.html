@@ -20,15 +20,15 @@
     <div class="navbar">
 
         <div class="logo">
-            VIRGO
+            <a href="/">VIRGO</a>
         </div>
 
         <div class="nav-links">
             <a href="#">Tops</a>
-            <a href="#">Pants</a>
+            <a href="/pants">Pants</a>
             <a href="#">Dresses</a>
-            <a href="#">Outerwear</a>
-            <a href="#">Accessories</a>
+            <a href="/outerwear">Outerwear</a>
+            <a href="/accessories">Accessories</a>
         </div>
 
         <div class="nav-icons">
@@ -40,17 +40,11 @@
 
     </div>
 
-
-
     <div class="hero">
-
         <h3>
             "Celebrate timeless style with handpicked vintage pieces for the modern you"
         </h3>
-
     </div>
-
-
 
     <h2 class="section-title">Tops</h2>
 
@@ -61,13 +55,15 @@
 
             <img src="{{ item.image }}">
 
-            <h4>{{ item.name }}</h4>
+            <div class="card-content">
+                <div class="product-info">
+                    <h4>{{ item.name }}</h4>
+                    <p class="color">multicolor</p>
+                    <p class="price">{{ item.price }}</p>
+                </div>
 
-            <p class="color">multicolor</p>
-
-            <p>{{ item.price }}</p>
-
-            <button>Add to cart</button>
+                <button>Add to cart</button>
+            </div>
 
         </div>
         {% endfor %}
@@ -75,8 +71,6 @@
     </div>
 
     <button class="view-btn">VIEW ALL</button>
-
-
 
     <h2 class="section-title">Pants</h2>
 
@@ -87,13 +81,15 @@
 
             <img src="{{ item.image }}">
 
-            <h4>{{ item.name }}</h4>
+            <div class="card-content">
+                <div class="product-info">
+                    <h4>{{ item.name }}</h4>
+                    <p class="color">{{ item.color }}</p>
+                    <p class="price">{{ item.price }}</p>
+                </div>
 
-            <p class="color">multicolor</p>
-
-            <p>{{ item.price }}</p>
-
-            <button>Add to cart</button>
+                <button>Add to cart</button>
+            </div>
 
         </div>
         {% endfor %}
@@ -101,10 +97,8 @@
     </div>
 
     <a href="/pants">
-    <button class="view-btn">VIEW ALL</button>
-</a>
-
-
+        <button class="view-btn">VIEW ALL</button>
+    </a>
 
     <h2 class="section-title">Dresses</h2>
 
@@ -115,13 +109,15 @@
 
             <img src="{{ item.image }}">
 
-            <h4>{{ item.name }}</h4>
+            <div class="card-content">
+                <div class="product-info">
+                    <h4>{{ item.name }}</h4>
+                    <p class="color">multicolor</p>
+                    <p class="price">{{ item.price }}</p>
+                </div>
 
-            <p class="color">multicolor</p>
-
-            <p>{{ item.price }}</p>
-
-            <button>Add to cart</button>
+                <button>Add to cart</button>
+            </div>
 
         </div>
         {% endfor %}
@@ -129,8 +125,6 @@
     </div>
 
     <button class="view-btn">VIEW ALL</button>
-
-
 
     <h2 class="section-title">Outerwear</h2>
 
@@ -141,22 +135,24 @@
 
             <img src="{{ item.image }}">
 
-            <h4>{{ item.name }}</h4>
+            <div class="card-content">
+                <div class="product-info">
+                    <h4>{{ item.name }}</h4>
+                    <p class="color">multicolor</p>
+                    <p class="price">{{ item.price }}</p>
+                </div>
 
-            <p class="color">multicolor</p>
-
-            <p>{{ item.price }}</p>
-
-            <button>Add to cart</button>
+                <button>Add to cart</button>
+            </div>
 
         </div>
         {% endfor %}
 
     </div>
 
-    <button class="view-btn">VIEW ALL</button>
-
-
+    <a href="/outerwear">
+        <button class="view-btn">VIEW ALL</button>
+    </a>
 
     <h2 class="section-title">Accessories</h2>
 
@@ -167,33 +163,28 @@
 
             <img src="{{ item.image }}">
 
-            <h4>{{ item.name }}</h4>
+            <div class="card-content">
+                <div class="product-info">
+                    <h4>{{ item.name }}</h4>
+                    <p class="color">multicolor</p>
+                    <p class="price">{{ item.price }}</p>
+                </div>
 
-            <p class="color">multicolor</p>
-
-            <p>{{ item.price }}</p>
-
-            <button>Add to cart</button>
+                <button>Add to cart</button>
+            </div>
 
         </div>
         {% endfor %}
 
     </div>
 
-    <button class="view-btn">VIEW ALL</button>
-
-
+    <a href="/accessories">
+        <button class="view-btn">VIEW ALL</button>
+    </a>
 
     <footer>
-
-        <p>
-            Contact us | Terms & Conditions | Privacy Policy
-        </p>
-
-        <p>
-            © All rights reserved 2026
-        </p>
-
+        <p>Contact us | Terms & Conditions | Privacy Policy</p>
+        <p>© All rights reserved 2026</p>
     </footer>
 
 </body>
