@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+  <head>
+    <title>VIRGO</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='stylee.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">VIRGO</div>
+
+      <ul class="nav-links">
+        <li><a href="#">Tops</a></li>
+        <li><a href="#">Pants</a></li>
+        <li><a href="#">Dresses</a></li>
+        <li><a href="#">Outerwear</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+
+      <div class="icons">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-regular fa-user"></i>
+        <i class="fa-regular fa-heart"></i>
+        <i class="fa-solid fa-bag-shopping"></i>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>Dresses</h1>
+
+      <p>
+        From tea-time charm to moonlit elegance, our vintage dresses capture
+        every mood and moment. Flow through the decades in silhouettes that celebrate
+        femininity, grace, and timeless allure.
+      </p>
+    </section>
+
+    <div class="grid">
+      {% for product in products %}
+      <div class="card">
+        <img
+          src="{{ url_for('static', filename=product.image) }}"
+          alt="{{ product.name }}"
+        />
+        <div class="card-body">
+          <h3>{{ product.name }}</h3>
+          <p class="color">{{ product.color }}</p>
+          <p class="price">{{ product.price }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="#">About us/ Contact us</a> | <a href="#">Privacy Policy</a> |
+        <a href="#">Terms of use</a>
+      </div>
+      <p class="footer-copy">© All rights reserved. 2025.</p>
+    </footer>
+  </body>
+</html>
