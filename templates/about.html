@@ -1,0 +1,175 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>About Us</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            <a href="/">VIRGO</a>
+        </div>
+
+        <div class="nav-links">
+            <a href="/tops">Tops</a>
+            <a href="/pants">Pants</a>
+            <a href="/dresses">Dresses</a>
+            <a href="/outerwear">Outerwear</a>
+            <a href="/accessories">Accessories</a>
+        </div>
+
+        <div class="nav-icons">
+
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"
+                   onclick="toggleSearch()"></i>
+
+                <form method="GET"
+                      action="/search"
+                      class="search-form-hidden">
+                    <input type="text"
+                           name="search"
+                           placeholder="Search..."
+                           value="{{ search }}">
+                </form>
+            </div>
+
+            <div class="user-menu">
+                <i class="fa-regular fa-user"></i>
+
+                <div class="dropdown">
+                    <a href="/login">Login</a>
+                    <a href="/signup">Sign Up</a>
+
+                    {% if user_name %}
+                    <a href="/logout">Logout</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <i class="fa-regular fa-heart"></i>
+
+            <a href="/cart" class="cart-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                {% if cart_count > 0 %}
+                <span class="cart-count">{{ cart_count }}</span>
+                {% endif %}
+            </a>
+
+        </div>
+
+    </div>
+
+    {% if user_name %}
+    <div class="welcome-banner">
+        Welcome, {{ user_name }}
+    </div>
+    {% endif %}
+
+    <section class="about-banner">
+        <img src="/static/images/about-banner.jpg" alt="Vintage fashion banner">
+    </section>
+
+    <section class="about-intro">
+        <h2>ABOUT US</h2>
+        <h1>VIRGO</h1>
+
+        <p>
+            We're a small team of vintage-obsessed designers building modern pieces
+            with old-soul charm. Our collections blend timeless silhouettes with easy,
+            everyday wear.
+        </p>
+    </section>
+
+    <section class="about-card">
+        <img src="/static/images/about-story.jpg" alt="Our story">
+
+        <div>
+            <h2>OUR STORY</h2>
+
+            <p>
+                We started as weekend thrifters and pattern hunters, sketching from
+                heirloom garments and family photo albums. What began as a small idea
+                grew into VIRGO, a vintage-inspired clothing store made for everyday style.
+            </p>
+        </div>
+    </section>
+
+    <section class="about-card reverse">
+        <div>
+            <h2>CARE & KEEP</h2>
+
+            <p>
+                Clothes should last. We believe in choosing pieces that can stay in your
+                wardrobe for years. Each piece is selected with comfort, quality, and
+                timeless style in mind.
+            </p>
+        </div>
+
+        <img src="/static/images/about-care.jpg" alt="Care and keep">
+    </section>
+
+    <section class="contact-box">
+
+        <h2>CONTACT US</h2>
+
+        <p>
+            We'd love to help — whether it's sizing, styling, orders, or anything else.
+        </p>
+
+        <form>
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email">
+            <textarea placeholder="Message"></textarea>
+
+            <button type="submit">Message Us</button>
+        </form>
+
+        <div class="contact-info">
+
+            <div>
+                <strong>Contact</strong><br>
+                support@virgovintage.com
+            </div>
+
+            <div>
+                <strong>Based In</strong><br>
+                Auckland, New Zealand
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p> Privacy Policy | Terms of use</p>
+        <p>© All rights reserved, 2026</p>
+    </footer>
+
+    <script>
+        function toggleSearch() {
+            let searchForm = document.querySelector(".search-form-hidden");
+
+            if (searchForm.style.display === "block") {
+                searchForm.style.display = "none";
+            } else {
+                searchForm.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

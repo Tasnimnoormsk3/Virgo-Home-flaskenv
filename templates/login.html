@@ -1,0 +1,116 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            <a href="/">VIRGO</a>
+        </div>
+
+        <div class="nav-links">
+            <a href="/tops">Tops</a>
+            <a href="/pants">Pants</a>
+            <a href="/dresses">Dresses</a>
+            <a href="/outerwear">Outerwear</a>
+            <a href="/accessories">Accessories</a>
+        </div>
+
+        <div class="nav-icons">
+
+            <div class="search-container">
+
+    <i class="fa-solid fa-magnifying-glass search-icon"
+       onclick="toggleSearch()"></i>
+
+    <form method="GET"
+          action="/search"
+          class="search-form-hidden">
+
+        <input type="text"
+               name="search"
+               placeholder="Search...">
+
+    </form>
+
+</div>
+
+            <div class="user-menu">
+                <i class="fa-regular fa-user"></i>
+
+                <div class="dropdown">
+                    <a href="/login">Login</a>
+                    <a href="/signup">Sign Up</a>
+                </div>
+            </div>
+
+            <i class="fa-regular fa-heart"></i>
+            <a href="/cart">
+    <i class="fa-solid fa-bag-shopping"></i>
+</a>
+
+        </div>
+
+    </div>
+
+    <section class="form-page">
+
+        <div class="login-box">
+
+            <h1>Login</h1>
+
+            <form method="POST">
+
+                <label>Email</label>
+                <input type="email" name="email" required>
+
+                <label>Password</label>
+                <input type="password" name="password" required>
+
+                <p class="forgot">Forgot Password?</p>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p class="form-link">
+                Not a Member?
+                <a href="/signup">Signup</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p> Privacy Policy | Terms of use</p>
+        <p>© All rights reserved 2026</p>
+    </footer>
+
+    <script>
+    function toggleSearch() {
+        let searchForm = document.querySelector(".search-form-hidden");
+
+        if (searchForm.style.display === "block") {
+            searchForm.style.display = "none";
+        } else {
+            searchForm.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>

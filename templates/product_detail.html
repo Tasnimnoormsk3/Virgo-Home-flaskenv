@@ -1,0 +1,122 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{{ product.name }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            <a href="/">VIRGO</a>
+        </div>
+
+        <div class="nav-links">
+            <a href="/tops">Tops</a>
+            <a href="/pants">Pants</a>
+            <a href="/dresses">Dresses</a>
+            <a href="/outerwear">Outerwear</a>
+            <a href="/accessories">Accessories</a>
+        </div>
+
+        <div class="nav-icons">
+
+            <a href="/cart" class="cart-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                {% if cart_count > 0 %}
+                <span class="cart-count">
+                    {{ cart_count }}
+                </span>
+                {% endif %}
+            </a>
+
+        </div>
+
+    </div>
+
+    <section class="product-detail-page">
+
+        <div class="product-detail-container">
+
+            <div class="product-detail-image">
+                <img src="{{ product.image }}">
+            </div>
+
+            <div class="product-detail-info">
+
+                <h1>{{ product.name }}</h1>
+
+                <p class="detail-color">
+                    {{ product.color }}
+                </p>
+
+                <p class="detail-price">
+                    NZD {{ product.price }}
+                </p>
+
+                <p class="size-label">
+                    Size
+                </p>
+
+                <div class="size-options">
+                    <button>XS</button>
+                    <button>S</button>
+                    <button>M</button>
+                    <button>L</button>
+                </div>
+
+                <div class="detail-buttons">
+
+                    <button class="store-btn">
+                        Check In Store
+                    </button>
+
+                    <form method="POST" action="/add_to_cart">
+
+                        <input type="hidden"
+                               name="name"
+                               value="{{ product.name }}">
+
+                        <button type="submit">
+                            Add To Cart
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="product-description">
+
+                    <h3>Product Description</h3>
+
+                    <p>
+                        {{ product.description }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p> Privacy Policy | Terms of use</p>
+        <p>© All rights reserved 2026</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,325 @@
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Virgo</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">
+            <a href="/">VIRGO</a>
+        </div>
+
+        <div class="nav-links">
+            <a href="/tops">Tops</a>
+            <a href="/pants">Pants</a>
+            <a href="/dresses">Dresses</a>
+            <a href="/outerwear">Outerwear</a>
+            <a href="/accessories">Accessories</a>
+        </div>
+
+        <div class="nav-icons">
+
+            <div class="search-container">
+
+                <i class="fa-solid fa-magnifying-glass search-icon"
+                   onclick="toggleSearch()"></i>
+
+                <form method="GET"
+                      action="/search"
+                      id="searchForm"
+                      class="search-form-hidden">
+
+                    <input type="text"
+                           name="search"
+                           placeholder="Search..."
+                           value="{{ search }}">
+
+                </form>
+
+            </div>
+
+            <div class="user-menu">
+                <i class="fa-regular fa-user"></i>
+
+                <div class="dropdown">
+                    <a href="/login">Login</a>
+                    <a href="/signup">Sign Up</a>
+                    {% if user_name %}
+                    <a href="/logout">Logout</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <i class="fa-regular fa-heart"></i>
+
+            <a href="/cart" class="cart-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                {% if cart_count > 0 %}
+                <span class="cart-count">{{ cart_count }}</span>
+                {% endif %}
+            </a>
+
+        </div>
+
+    </div>
+
+    {% if user_name %}
+    <div class="welcome-banner">
+        Welcome, {{ user_name }}
+    </div>
+    {% endif %}
+
+    <div class="hero">
+        <h3>
+            "Celebrate timeless style with handpicked vintage pieces for the modern you"
+        </h3>
+    </div>
+
+    {% if search_results %}
+    <h2 class="section-title">Search Results</h2>
+
+    <div class="products">
+        {% for item in search_results %}
+        <div class="card">
+            <img src="{{ item.image }}">
+
+            <div class="card-content">
+                <div class="product-info">
+                    <h4>{{ item.name }}</h4>
+
+                    {% if item.color %}
+                    <p class="color">{{ item.color }}</p>
+                    {% else %}
+                    <p class="color">multicolor</p>
+                    {% endif %}
+
+                    <p class="price">{{ item.price }}</p>
+                </div>
+
+                <form method="POST" action="/add_to_cart">
+                    <input type="hidden" name="name" value="{{ item.name }}">
+                    <button type="submit">Add to cart</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <section class="home-category">
+        <h2 class="section-title">Tops</h2>
+
+        <div class="scroll-wrapper">
+            <button class="scroll-arrow scroll-left" onclick="scrollProducts('tops-row', -1)">
+                &#10094;
+            </button>
+
+            <div class="products" id="tops-row">
+                {% for item in tops %}
+                <div class="card">
+                    <img src="{{ item.image }}">
+
+                    <div class="card-content">
+                        <div class="product-info">
+                            <h4>{{ item.name }}</h4>
+                            <p class="color">{{ item.color }}</p>
+                            <p class="price">{{ item.price }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button class="scroll-arrow scroll-right" onclick="scrollProducts('tops-row', 1)">
+                &#10095;
+            </button>
+        </div>
+
+        <a href="/tops" class="view-btn">VIEW ALL</a>
+    </section>
+
+    <section class="home-category">
+        <h2 class="section-title">Pants</h2>
+
+        <div class="scroll-wrapper">
+            <button class="scroll-arrow scroll-left" onclick="scrollProducts('pants-row', -1)">
+                &#10094;
+            </button>
+
+            <div class="products" id="pants-row">
+                {% for item in pants %}
+                <div class="card">
+                    <img src="{{ item.image }}">
+
+                    <div class="card-content">
+                        <div class="product-info">
+                            <h4>{{ item.name }}</h4>
+                            <p class="color">{{ item.color }}</p>
+                            <p class="price">{{ item.price }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button class="scroll-arrow scroll-right" onclick="scrollProducts('pants-row', 1)">
+                &#10095;
+            </button>
+        </div>
+
+        <a href="/pants" class="view-btn">VIEW ALL</a>
+    </section>
+
+    <section class="home-category">
+        <h2 class="section-title">Dresses</h2>
+
+        <div class="scroll-wrapper">
+            <button class="scroll-arrow scroll-left" onclick="scrollProducts('dresses-row', -1)">
+                &#10094;
+            </button>
+
+            <div class="products" id="dresses-row">
+                {% for item in dresses %}
+                <div class="card">
+                    <img src="{{ item.image }}">
+
+                    <div class="card-content">
+                        <div class="product-info">
+                            <h4>{{ item.name }}</h4>
+                            <p class="color">{{ item.color }}</p>
+                            <p class="price">{{ item.price }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button class="scroll-arrow scroll-right" onclick="scrollProducts('dresses-row', 1)">
+                &#10095;
+            </button>
+        </div>
+
+        <a href="/dresses" class="view-btn">VIEW ALL</a>
+    </section>
+
+    <section class="home-category">
+        <h2 class="section-title">Outerwear</h2>
+
+        <div class="scroll-wrapper">
+            <button class="scroll-arrow scroll-left" onclick="scrollProducts('outerwear-row', -1)">
+                &#10094;
+            </button>
+
+            <div class="products" id="outerwear-row">
+                {% for item in outerwear %}
+                <div class="card">
+                    <img src="{{ item.image }}">
+
+                    <div class="card-content">
+                        <div class="product-info">
+                            <h4>{{ item.name }}</h4>
+                            <p class="color">multicolor</p>
+                            <p class="price">{{ item.price }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button class="scroll-arrow scroll-right" onclick="scrollProducts('outerwear-row', 1)">
+                &#10095;
+            </button>
+        </div>
+
+        <a href="/outerwear" class="view-btn">VIEW ALL</a>
+    </section>
+
+    <section class="home-category">
+        <h2 class="section-title">Accessories</h2>
+
+        <div class="scroll-wrapper">
+            <button class="scroll-arrow scroll-left" onclick="scrollProducts('accessories-row', -1)">
+                &#10094;
+            </button>
+
+            <div class="products" id="accessories-row">
+                {% for item in accessories %}
+                <div class="card">
+                    <img src="{{ item.image }}">
+
+                    <div class="card-content">
+                        <div class="product-info">
+                            <h4>{{ item.name }}</h4>
+                            <p class="color">{{ item.color }}</p>
+                            <p class="price">{{ item.price }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button class="scroll-arrow scroll-right" onclick="scrollProducts('accessories-row', 1)">
+                &#10095;
+            </button>
+        </div>
+
+        <a href="/accessories" class="view-btn">VIEW ALL</a>
+    </section>
+
+    <section class="about-preview">
+
+        <h2>ABOUT US</h2>
+
+        <h1>VIRGO</h1>
+
+        <p>
+            We are a small team of vintage-obsessed designers building modern pieces
+            with old-soul charm.
+        </p>
+
+        <a href="/about" class="view-btn">READ MORE</a>
+
+    </section>
+
+    <footer>
+        <p> Privacy Policy | Terms of use</p>
+        <p>© All rights reserved 2026</p>
+    </footer>
+
+    <script>
+        function toggleSearch() {
+            let searchForm = document.getElementById("searchForm");
+
+            if (searchForm.style.display === "block") {
+                searchForm.style.display = "none";
+            } else {
+                searchForm.style.display = "block";
+            }
+        }
+
+        function scrollProducts(rowId, direction) {
+            const row = document.getElementById(rowId);
+
+            row.scrollBy({
+                left: direction * 460,
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+</body>
+
+</html>
